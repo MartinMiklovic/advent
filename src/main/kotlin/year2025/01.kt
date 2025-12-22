@@ -17,7 +17,7 @@ fun main() {
     println(solve2(prepareInput()))
 }
 
-fun prepareInput(): List<Rotation> {
+private fun prepareInput(): List<Rotation> {
     val lines = Path("src/main/kotlin/year2025/01.txt").readLines()
     val rotations = mutableListOf<Rotation>()
     lines.forEach {
@@ -34,7 +34,7 @@ fun prepareInput(): List<Rotation> {
     return rotations
 }
 
-fun solve1(rotations: List<Rotation>): Int {
+private fun solve1(rotations: List<Rotation>): Int {
     var result = 0
     var position = INITIAL_POSITION
 
@@ -50,7 +50,7 @@ fun solve1(rotations: List<Rotation>): Int {
     return result
 }
 
-fun solve2(rotations: List<Rotation>): Int {
+private fun solve2(rotations: List<Rotation>): Int {
     var result = 0
     var position = INITIAL_POSITION
 
