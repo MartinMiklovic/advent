@@ -45,6 +45,3 @@ private fun List<Int>.findIndexWithMax(from: Int, to: Int): Int {
     }
     return max
 }
-
-
-
