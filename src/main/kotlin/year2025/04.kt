@@ -3,8 +3,8 @@ package year2025
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
 
-const val PAPER_ROLL = "@"
-const val MAX_PAPER_ROLLS = 3
+private const val PAPER_ROLL = "@"
+private const val MAX_PAPER_ROLLS = 3
 
 fun main() {
     println(solve1(prepareInput()))
