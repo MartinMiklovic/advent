@@ -1,4 +1,4 @@
-package year2025
+package year2025.problem05
 
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
