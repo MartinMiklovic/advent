@@ -6,16 +6,14 @@ import kotlin.io.path.readLines
 
 
 fun main() {
-    println(solve1())
-    println(solve2())
-}
-
-
-fun solve1(): Int {
     val map = Path("src/main/kotlin/year2025/problem07/07.txt")
         .readLines()
         .map { it -> it.split("").filter { it.isNotEmpty() } }
-        .dropLast(1)
+    println(solve1(map))
+    println(solve2(map))
+}
+
+fun solve1(map: List<List<String>>): Int {
     var beams: MutableSet<Position> = mutableSetOf()
     var splits = 0
     beams.add(
@@ -47,10 +45,7 @@ fun solve1(): Int {
     return splits
 }
 
-fun solve2(): Long {
-    val map = Path("src/main/kotlin/year2025/problem07/07.txt")
-        .readLines()
-        .map { it -> it.split("").filter { it.isNotEmpty() } }
+fun solve2(map: List<List<String>>): Long {
     var particles: MutableMap<Int, Long> = mutableMapOf()
     particles.put(
         map[0].indexOfFirst { it == "S" },
@@ -60,14 +55,19 @@ fun solve2(): Long {
         val updatedParticles: MutableMap<Int, Long> = mutableMapOf()
         particles.forEach { (position, count) ->
             if (line[position] == "^") {
-                updatedParticles[position - 1] = (updatedParticles[position - 1] ?: 0) + count
-                updatedParticles[position + 1] = (updatedParticles[position + 1] ?: 0) + count
+                val updatedLeft = position - 1
+                val updatedRight = position + 1
+                if (updatedLeft >= 0) {
+                    updatedParticles[updatedLeft] = (updatedParticles[updatedLeft] ?: 0) + count
+                }
+                if (updatedRight < line.size) {
+                    updatedParticles[updatedRight] = (updatedParticles[updatedRight] ?: 0) + count
+                }
             } else {
                 updatedParticles[position] = (updatedParticles[position] ?: 0) + count
             }
         }
         particles = updatedParticles
     }
-
     return particles.values.sum()
 }
